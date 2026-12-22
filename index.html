@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ЖК «Вахдат»: квартиры в 3D</title>
+  <meta name="description" content="Дом, этажи и квартиры ЖК «Вахдат» в Бохтаре в 3D. Выберите этаж, посмотрите планировку и пройдитесь по квартире.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1c2a44">
+  <link rel="icon" href="site/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="site/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="site/vendor/three/three.module.min.js">
+  <link rel="stylesheet" href="site/style.css?mxyd4mr5">
+</head>
+<body data-mode="load">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 64 48"><path d="M2 45H13V18L17 14H23V8L28 3H36L41 8V14H47L51 18V45H62" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><path d="M17.5 45V18M20 45V16.5M22.5 45V16.5M25.5 45V10M28 45V7.5M30.5 45V6M33 45V6M35.5 45V7.5M38 45V10M41 45V16.5M43.5 45V16.5M46 45V18" stroke="#fff" stroke-width="1.1" opacity=".95"/></symbol>
+    <symbol id="w-clear" viewBox="0 0 24 24"><g stroke="#f2b632" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4" fill="#f2b632" stroke="none"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></g></symbol>
+    <symbol id="cl" viewBox="0 0 24 24"><path d="M7 18.5a4.2 4.2 0 0 1-.4-8.4 5.6 5.6 0 0 1 10.7 1.2 3.7 3.7 0 0 1-.3 7.2z"/></symbol>
+    <symbol id="w-cloudy" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.8" fill="#f2b632"/><use href="#cl" fill="#a9b6c4"/></symbol>
+    <symbol id="w-rain" viewBox="0 0 24 24"><use href="#cl" y="-4" fill="#8fa0b3"/><path d="M8.4 16.6l-1.2 4M12.6 16.6l-1.2 4M16.8 16.6l-1.2 4" stroke="#3e86c6" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="w-storm" viewBox="0 0 24 24"><use href="#cl" y="-4" fill="#76869a"/><path d="M13 13.4l-3.4 4.8h3l-1.2 4.2 4-5.6h-2.9l1.6-3.4z" fill="#f2b632"/></symbol>
+    <symbol id="w-snow" viewBox="0 0 24 24"><use href="#cl" y="-4" fill="#b7c4d2"/><g fill="#5aa0dd"><circle cx="8" cy="18" r="1.3"/><circle cx="12.2" cy="20.4" r="1.3"/><circle cx="16.2" cy="17.8" r="1.3"/></g></symbol>
+    <symbol id="w-fog" viewBox="0 0 24 24"><path d="M4 8h13M7 12h13M4 16h11" stroke="#8fa0b3" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="w-night" viewBox="0 0 24 24"><path d="M19.5 14.6A8.2 8.2 0 0 1 9.4 4.5a8.2 8.2 0 1 0 10.1 10.1z" fill="#8d9cc4"/></symbol>
+    <symbol id="i-fly" viewBox="0 0 24 24"><path d="M4 6.5h9.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 16V8A1.5 1.5 0 0 1 4 6.5zm12.5 4.2 4-2.3v7.2l-4-2.3z" fill="currentColor"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M9.5 21l2-7-2.5-2V7.5l4 1.5 2.5 3H18v2h-3.5l-2-2.2-.8 3 2.3 2.2V21h-2v-4.5L10 15l-1 4.4z" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor"/></symbol>
+  </svg>
+  <div class="scene" id="scene"></div>
+  <div class="tags" id="tags"></div>
+
+  <aside class="panel left" id="left" aria-label="Блоки и этажи"></aside>
+  <aside class="panel right" id="right" aria-label="Квартиры" hidden></aside>
+
+  <nav class="pills" id="pills" aria-label="Вид">
+    <button class="pill" id="envBtn" aria-expanded="false" aria-controls="env"></button>
+    <button class="pill" id="flyBtn"><svg width="18" height="18"><use href="#i-fly"/></svg><span>Облёт</span></button>
+  </nav>
+  <section class="panel env" id="env" aria-label="Время и погода" hidden></section>
+
+  <div class="walk" id="walk" hidden>
+    <button class="pill dark exit" id="exit">Выйти из квартиры</button>
+    <div class="panel mini" id="mini"></div>
+    <div class="rooms" id="rooms" role="group" aria-label="Комнаты"></div>
+    <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="film" id="film" hidden><button class="pill dark" id="filmStop">Остановить облёт</button></div>
+  <a class="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Карта города © OpenStreetMap</a>
+  <p class="hint" id="hint" role="status"></p>
+
+  <div class="load" id="load"><svg class="logo" width="96" height="72"><use href="#logo"/></svg><small>Жилой комплекс</small><b>ВАХДАТ</b><span id="loadText">Строим дом</span><i class="bar"></i></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/plan.js"></script>
+  <script type="module" src="site/js/main.js"></script>
+</body>
+</html>
